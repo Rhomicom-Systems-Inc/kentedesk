@@ -376,7 +376,7 @@ export const apiErrorSchema = z.discriminatedUnion('code', [
     reason: message,
     certificate: apiCertificateSchema.nullable(),
   }),
-  /** A 307 or 308 to another origin. The tab asks, then sends again with that origin allowed. */
+  /** A redirect to another origin that would send the body again. The tab asks, then sends again with that origin allowed. */
   z.object({
     code: z.literal('redirect-needs-confirmation'),
     status: z.number().int().min(300).max(399),

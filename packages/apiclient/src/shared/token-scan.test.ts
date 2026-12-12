@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { template } from '../main/test-support';
+import type { ApiRequestTemplate } from '@boafodesk/contracts';
 import { escapeTemplateText } from './template-text';
 import {
   scanForTokens,
@@ -15,6 +15,20 @@ const JWT =
 const RANDOM = 'q8ZtP3vXk9LmW2rB7nYc4HdF6sJg1QaE';
 
 const reasons = (text: string): string[] => scanForTokens(text).map((span) => span.reason);
+
+/** A GET template with `change` applied. */
+const template = (change: Partial<ApiRequestTemplate> = {}): ApiRequestTemplate => ({
+  version: 1,
+  name: 'Request',
+  method: 'GET',
+  url: 'https://api.example.com/items',
+  pathParams: [],
+  params: [],
+  headers: [],
+  body: { kind: 'none' },
+  auth: { kind: 'none' },
+  ...change,
+});
 
 describe('scanForTokens', () => {
   it('finds a Bearer value and masks only the token', () => {

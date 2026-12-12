@@ -22,8 +22,9 @@ import {
  * Authorization across origins): at most API_REDIRECT_MAX, http and https
  * only, and on any origin change (https to http included) it drops
  * Authorization, Cookie, Proxy-Authorization and every header marked
- * secret. A cross-origin 307 or 308 stops with redirect-needs-confirmation
- * unless its origin is in allowRedirectTo.
+ * secret. A cross-origin hop that would send the body again (307 or 308,
+ * or 301 or 302 with a method other than POST) stops with
+ * redirect-needs-confirmation unless its origin is in allowRedirectTo.
  *
  * api-host never logs URLs, headers or bodies.
  */

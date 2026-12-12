@@ -1104,11 +1104,13 @@ export const invokeChannels = {
    * send of a secret to an origin it was not sent to before asks in a native
    * dialog. allowRedirectTo lists origins the user agreed to follow a 307 or
    * 308 to after a redirect-needs-confirmation result. Progress comes as
-   * api:request:progress.
+   * api:request:progress. tabId names the sending tab, so api:tab:closed
+   * can cancel its requests and delete its spool files.
    */
   'api:request:send': {
     request: z.object({
       requestId: apiRequestIdSchema,
+      tabId: z.string().min(1).max(128),
       template: apiRequestTemplateSchema,
       scope: apiScopeSchema,
       allowRedirectTo: z.array(apiOriginSchema).max(API_REDIRECT_MAX).default([]),

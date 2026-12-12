@@ -298,7 +298,7 @@ describe('Try it', () => {
         tags: [{ tag: 'a', description: null, operations: [evil] }],
       }),
     );
-    expect(JSON.stringify(init.template)).not.toContain('{{');
+    expect(JSON.stringify(init.template)).not.toMatch(/(?<!\\)\{\{/);
     expect(init.fromSpec.escaped).toBe(true);
   });
 

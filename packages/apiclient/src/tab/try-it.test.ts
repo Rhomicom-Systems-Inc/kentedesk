@@ -1,15 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { apiRequestTemplateSchema } from '@boafodesk/contracts';
 import { operation, schema } from './spec-fixtures';
+import { templateTokenPattern } from '../shared/template-text';
 import { buildTryItTemplate, escapeSpecText } from './try-it';
 
 describe('escapeSpecText', () => {
-  it.each(['{{secret:token}}', '{{{secret:token}}}', '{{{{a}}}}', 'a{{b}}c{{d}}', '{ {x}}'])(
-    'leaves no {{ in %s',
-    (text) => {
-      expect(escapeSpecText(text)).not.toContain('{{');
-    },
-  );
+  it.each([
+    '{{secret:token}}',
+    '{{{secret:token}}}',
+    '{{{{a}}}}',
+    'a{{b}}c{{d}}',
+    '\\{{secret:x}}',
+  ])('leaves no reference in %s', (text) => {
+    const escaped = escapeSpecText(text);
+    const references = [...escaped.matchAll(templateTokenPattern())].filter(
+      (match) => match[2] !== undefined,
+    );
+    expect(references).toEqual([]);
+  });
 
   it('keeps single braces and text without braces', () => {
     expect(escapeSpecText('/pets/{petId}')).toBe('/pets/{petId}');
@@ -73,8 +81,9 @@ describe('buildTryItTemplate', () => {
       null,
     );
     expect(built?.escaped).toBe(true);
-    expect(JSON.stringify(built?.template)).not.toContain('{{');
-    expect(built?.template.name).not.toContain('{{');
+    // Escaped `\{{` is literal text. An unescaped `{{` would be a reference.
+    expect(JSON.stringify(built?.template)).not.toMatch(/(?<!\\)\{\{/);
+    expect(built?.template.name).not.toMatch(/(?<!\\)\{\{/);
     expect(built?.template.body.kind).toBe('json');
   });
 

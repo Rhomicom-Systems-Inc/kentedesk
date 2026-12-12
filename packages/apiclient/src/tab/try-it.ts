@@ -8,20 +8,16 @@ import {
   type ApiSpecMedia,
   type ApiSpecOperation,
 } from '@boafodesk/contracts';
-
-const ZERO_WIDTH_SPACE = '​';
+import { escapeTemplateText } from '../shared/template-text';
 
 /**
  * Makes spec text safe to put in a request template. The template language
  * reads `{{name}}` and `{{secret:name}}`, so a spec could name a vault secret
- * and have it sent to the server the spec chose. Every `{{` gets a zero-width
- * space between the braces, so it can never open a reference. Repeats until
- * no `{{` is left, so `{{{` cannot rebuild one either.
+ * and have it sent to the server the spec chose. escapeTemplateText puts a
+ * backslash before every `{{`, which main reads as literal braces.
  */
 export function escapeSpecText(text: string): string {
-  let out = text;
-  while (out.includes('{{')) out = out.replaceAll('{{', `{${ZERO_WIDTH_SPACE}{`);
-  return out;
+  return escapeTemplateText(text);
 }
 
 /** True if escaping changed the text. */

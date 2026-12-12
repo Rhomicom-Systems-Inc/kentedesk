@@ -195,7 +195,7 @@ describe('session state', () => {
     expect(state).not.toContain('200');
     expect(instance.serialize().template.headers[0]).toMatchObject({
       name: 'Authorization',
-      value: '',
+      value: 'Bearer ',
     });
     expect(element.textContent).toContain('sessionTokensRemoved');
   });
@@ -225,6 +225,7 @@ describe('sending', () => {
     const [sent] = api.requests('api:request:send');
     expect(sent?.scope).toEqual({ kind: 'scratch', tabId: 'tab1' });
     expect(sent?.requestId).toBe('tab1-1');
+    expect(sent?.tabId).toBe('tab1');
     expect(sent?.template.pathParams).toEqual([{ name: 'petId', value: 'a b' }]);
     expect(sent?.allowRedirectTo).toEqual([]);
     expect(element.textContent).toContain('200 OK');

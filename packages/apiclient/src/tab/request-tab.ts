@@ -662,6 +662,7 @@ class RequestTab implements TabInstance<RequestTabState> {
     this.progressText.textContent = t('sending');
     try {
       const result = await this.api.invoke('api:request:send', {
+        tabId: this.context.tabId,
         requestId,
         template,
         scope: this.scope(),
